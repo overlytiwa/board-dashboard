@@ -1,0 +1,332 @@
+@reference "./styles/globals.css";
+/* BoardUI's composite type scale keeps the dense workspace readable. */
+body {
+  @apply text-body-regular;
+}
+.button-contents {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.modal {
+  display: block;
+  padding: 0;
+  margin: auto;
+  gap: 0;
+}
+.board-field {
+  gap: 8px;
+}
+.board-field > label {
+  @apply text-body-medium;
+  color: var(--color-text-secondary);
+}
+.studio-input-shell {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--color-background-primary-default);
+  border-radius: 8px;
+}
+.studio-input-shell input {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  @apply text-body-regular;
+}
+.studio-select-trigger {
+  padding: 10px 12px;
+  min-height: 42px;
+  background: var(--color-background-primary-default);
+  border-radius: 8px;
+  @apply text-body-regular;
+}
+.studio-select-popover {
+  z-index: 150;
+}
+.board-field [slot="description"] {
+  @apply text-caption-1-regular;
+}
+.topbar-breadcrumb,
+.global-search input,
+.page-heading p,
+.stat-top,
+.field,
+.field input,
+.field textarea,
+.field select,
+.text-button,
+.section-tabs > button,
+.table-search input,
+.date-controls input,
+.period-picker select {
+  font-size: 14px;
+}
+.global-search input {
+  width: 170px;
+}
+.eyebrow,
+.workspace-label,
+.brand-sub,
+.studio-note p,
+.studio-note button,
+.sidebar-account strong,
+.sidebar-account > div > span,
+.demo-banner,
+.demo-banner button,
+.demo-banner > span,
+.stat-foot,
+.stat-trend,
+.card-heading p,
+.chart-key,
+.revenue-total > span,
+.chart-y,
+.chart-x,
+.chart-footer,
+.service-bar-row > div:first-child,
+.service-bar-row strong,
+.service-bar-row small,
+.service-foot,
+.care-heading span,
+.care-card > p,
+.care-card > button,
+.care-avatars > span:last-child,
+.page-footer,
+.table-footer,
+.cell-secondary,
+.customer-cell > div > span,
+.status,
+.date-inline,
+.service-category,
+.service-price > span,
+.service-tile-footer,
+.form-note,
+.form-section-label,
+.field small,
+.modal-head p,
+.modal-actions > span:first-child,
+.profile-header p,
+.detail-grid span,
+.detail-grid strong,
+.history-list > div,
+.history-list small,
+.auth-top,
+.auth-forgot,
+.auth-divider > span,
+.auth-main footer,
+.demo-description {
+  font-size: 12px;
+}
+.stat-foot {
+  white-space: normal;
+  line-height: 1.7;
+  min-height: 38px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+.stat-trend {
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.card-heading h3 {
+  font-size: 16px;
+}
+table {
+  font-size: 14px;
+}
+th {
+  font-size: 12px;
+}
+td {
+  padding-block: 16px;
+  font-size: 13px;
+}
+.customer-cell strong {
+  font-size: 13px;
+}
+.hair-tag {
+  font-size: 12px;
+}
+.status {
+  padding: 4px 7px;
+}
+.service-bars {
+  gap: 22px;
+}
+.care-card h3 {
+  font-size: 23px;
+}
+.care-card > p {
+  line-height: 1.8;
+}
+.care-avatars {
+  flex-wrap: wrap;
+  row-gap: 9px;
+}
+.care-avatars > span:last-child {
+  margin-left: 12px;
+}
+.care-card > button {
+  padding-block: 16px;
+}
+.studio-button {
+  font-size: 13px !important;
+}
+.sidebar-bottom > .nav-item {
+  font-size: 13px;
+}
+.studio-note p {
+  font-size: 11px;
+}
+.nav-count {
+  font-size: 11px;
+}
+.auth-quote p {
+  font-size: 16px;
+}
+.auth-card > p {
+  font-size: 14px;
+}
+.auth-card .field {
+  font-size: 14px;
+}
+.form-note,
+.form-error {
+  font-size: 13px;
+}
+.profile-notes,
+.privacy-note,
+.consent-card small {
+  font-size: 12px;
+}
+.detail-grid {
+  gap: 24px;
+}
+.service-foot {
+  line-height: 1.7;
+}
+.table-scroll {
+  position: relative;
+  min-width: 0;
+  overscroll-behavior-inline: contain;
+}
+.page-heading p {
+  max-width: 640px;
+}
+.topbar-breadcrumb strong,
+.topbar-breadcrumb > span {
+  white-space: nowrap;
+}
+@media (max-width: 1200px) {
+  .stat-foot {
+    min-height: 48px;
+  }
+  .heading-actions .studio-button {
+    font-size: 12px !important;
+  }
+  .page-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .heading-actions {
+    padding-top: 0;
+  }
+  .chart-key,
+  .chart-footer {
+    font-size: 11px;
+  }
+}
+@media (max-width: 950px) {
+  .stat-foot {
+    min-height: 22px;
+  }
+  .card-heading p {
+    font-size: 12px;
+  }
+  .services-card {
+    display: block;
+  }
+  .care-card {
+    display: none;
+  }
+  .topbar-breadcrumb {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .heading-actions .studio-button {
+    font-size: 12px !important;
+  }
+  .page-heading {
+    gap: 8px;
+  }
+  .stat-foot {
+    font-size: 11px;
+    min-height: 39px;
+    display: block;
+  }
+  .stat-trend {
+    font-size: 9px;
+  }
+  .stat-top {
+    font-size: 12px;
+  }
+  .stat-value {
+    font-size: 26px;
+  }
+  .field input,
+  .field textarea,
+  .field select,
+  .studio-input-shell input {
+    font-size: 16px;
+  }
+  .studio-select-trigger {
+    font-size: 14px;
+  }
+  .card-heading h3 {
+    font-size: 15px;
+  }
+  .card-heading p {
+    font-size: 11px;
+  }
+  .section-tabs > button,
+  .period-picker select,
+  .date-controls input {
+    font-size: 12px;
+  }
+  .chart-y,
+  .chart-x {
+    font-size: 10px;
+  }
+  .chart {
+    height: 175px;
+  }
+  .card-heading .text-button {
+    font-size: 12px;
+  }
+  .demo-banner > span {
+    font-size: 10px;
+  }
+  .demo-banner button {
+    font-size: 11px;
+  }
+  .form-tabs button {
+    font-size: 12px;
+  }
+  .page-heading p {
+    font-size: 13px;
+  }
+  .page-footer {
+    font-size: 10px;
+  }
+  .auth-card > p {
+    font-size: 14px;
+  }
+  .detail-grid strong {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 850px) { .sidebar .studio-note { display: none; } .sidebar-bottom { padding-top: 16px; } }

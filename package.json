@@ -1,0 +1,37 @@
+{
+  "name": "llysabel-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "dev:worker": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy --config wrangler.local.jsonc",
+    "test": "node --test tests/*.test.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote --config wrangler.local.jsonc"
+  },
+  "dependencies": {
+    "@remixicon/react": "^4.9.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.5.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "miniflare": "5.20261201.0-beta",
+    "tailwindcss": "^4.1.17",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2",
+    "wrangler": "^4.50.0"
+  }
+}
