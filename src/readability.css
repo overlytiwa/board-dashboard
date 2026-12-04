@@ -330,3 +330,7 @@ td {
 }
 
 @media (max-height: 850px) { .sidebar .studio-note { display: none; } .sidebar-bottom { padding-top: 16px; } }
+
+.sidebar nav { margin-block-start: 40px; }
+.overview-toolbar { justify-content: flex-end; }
+.care-avatars:empty { display: none; }

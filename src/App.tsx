@@ -314,43 +314,28 @@ function Auth({
           </span>
         </div>
         <div className="auth-quote">
-          <span className="eyebrow">
-            A LITTLE MORE ORGANISED. A LOT MORE YOU.
-          </span>
-          <h1>
-            Beautiful hair.
-            <br />
-            Thoughtful business.
-          </h1>
-          <p>
-            Give every client your full attention.
-            <br />
-            We’ll help you keep the details together.
-          </p>
+          <h1>Salon management</h1>
+          <p>Manage customers, appointments, services, and payments.</p>
         </div>
-        <span className="auth-bottom">Your studio, beautifully in sync.</span>
       </aside>
       <main className="auth-main">
-        <span className="auth-top">
-          <ShieldCheck size={16} /> Your private studio workspace
-        </span>
         <div className="auth-card">
           <span className="auth-small-icon">
             <Scissors size={25} />
           </span>
           <h2>
             {mode === "setup"
-              ? "Make yourself at home"
+              ? "Create owner account"
               : mode === "recover"
-                ? "Recover your workspace"
-                : "Welcome back"}
+                ? "Reset password"
+                : "Sign in"}
           </h2>
           <p>
             {mode === "setup"
               ? "Create your owner account to get started."
               : mode === "recover"
                 ? "Use your saved recovery code to set a new password."
-                : "A good day at the studio starts here."}
+                : "Sign in to manage your studio."}
           </p>
           <form onSubmit={submit}>
             {mode === "setup" && (
@@ -454,7 +439,7 @@ function Auth({
             </button>
           )}
           <div className="auth-divider">
-            <span>Take a look around</span>
+            <span>Demo</span>
           </div>
           <BButton variant="secondary" className="full" onPress={onDemo}>
             Explore the demo <Sparkles size={15} />
@@ -463,7 +448,6 @@ function Auth({
             Fictional sample data. No account needed.
           </p>
         </div>
-        <footer>Made for the people behind beautiful hair.</footer>
       </main>
     </div>
   );
@@ -804,8 +788,8 @@ export default function App() {
       {!items.length && (
         <Empty
           icon={CalendarDays}
-          title="A little breathing room"
-          text="Add an appointment to fill your studio calendar."
+          title="No appointments"
+          text="Add an appointment for this date."
           action="New appointment"
           onAction={() => setModal({ type: "appointment" })}
         />
@@ -828,7 +812,6 @@ export default function App() {
             <span className="brand-sub">STUDIO</span>
           </span>
         </a>
-        <div className="workspace-label">YOUR WORKSPACE</div>
         <nav>
           {nav.map(([label, Icon]) => (
             <button
@@ -857,14 +840,10 @@ export default function App() {
             <span className="note-icon">
               <Flower2 size={25} strokeWidth={1.3} />
             </span>
-            <h4>A little room to grow</h4>
-            <p>
-              Every great client experience
-              <br />
-              starts with the little details.
-            </p>
+            <h4>Customer records</h4>
+            <p>Store contact details, hair preferences, and visit history.</p>
             <button onClick={() => setModal({ type: "customer" })}>
-              Add your next customer <Plus size={14} />
+              Add customer <Plus size={14} />
             </button>
           </div>
           <button
@@ -986,47 +965,19 @@ export default function App() {
         <main className="content">
           <div className="page-heading">
             <div>
-              <div className="eyebrow">
-                {page === "Overview"
-                  ? new Date().toLocaleDateString("en-GB", {
-                      weekday: "long",
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                      timeZone: "Africa/Lagos",
-                    })
-                  : "YOUR STUDIO, IN THE DETAILS"}
-              </div>
-              <h1>
-                {page === "Overview" ? (
-                  <>
-                    A beautiful day for business
-                    <span className="heading-flower">✳</span>
-                  </>
-                ) : page === "Customers" ? (
-                  "Your people, remembered."
-                ) : page === "Appointments" ? (
-                  "Make room for great hair."
-                ) : page === "Services" ? (
-                  "Your craft, on the menu."
-                ) : page === "Payments" ? (
-                  "Every detail, accounted for."
-                ) : (
-                  "Make it your studio."
-                )}
-              </h1>
+              <h1>{page}</h1>
               <p>
                 {page === "Overview"
-                  ? `Here’s what’s happening at ${data.settings.name} today.`
+                  ? "Revenue, appointments, and customer activity."
                   : page === "Customers"
-                    ? "The preferences, stories, and little details behind every appointment."
+                    ? "Manage customer profiles and visit history."
                     : page === "Appointments"
-                      ? "Keep every appointment and every stylist in sync."
+                      ? "Schedule appointments and assign stylists."
                       : page === "Services"
-                        ? "A considered collection of everything your studio does best."
+                        ? "Manage services, prices, and durations."
                         : page === "Payments"
                           ? "Track payments, deposits, and outstanding balances."
-                          : "The essentials that make your workspace feel like yours."}
+                          : "Manage studio details and stylist names."}
               </p>
             </div>
             <div className="heading-actions">
@@ -1076,9 +1027,6 @@ export default function App() {
           {page === "Overview" && (
             <>
               <div className="overview-toolbar">
-                <div className="section-tabs">
-                  <button className="selected">Studio overview</button>
-                </div>
                 <label className="period-picker">
                   <CalendarDays size={15} />
                   <select
@@ -1098,28 +1046,24 @@ export default function App() {
                   value={money(revenue)}
                   icon={Wallet}
                   note={`${payments.length} payments received`}
-                  trend="Collected"
                 />
                 <Stat
                   label="Appointments"
                   value={String(relevant.length)}
                   icon={CalendarDays}
                   note={`${data.appointments.filter((a) => a.date === today() && !["Cancelled", "No-show"].includes(a.status)).length} on the calendar today`}
-                  trend="Booked"
                 />
                 <Stat
                   label="New customers"
                   value={String(newCustomers)}
                   icon={UsersRound}
                   note={`${activeCustomers.length} customers in your studio`}
-                  trend="Growing"
                 />
                 <Stat
                   label="Returning clients"
                   value={retention + "%"}
                   icon={Flower2}
                   note="Clients with more than one completed visit"
-                  trend="Loyalty"
                 />
               </div>
               <div className="insights-grid">
@@ -1127,8 +1071,8 @@ export default function App() {
                 <div className="card services-card">
                   <div className="card-heading">
                     <div>
-                      <h3>Most-loved services</h3>
-                      <p>What keeps your clients coming back</p>
+                      <h3>Popular services</h3>
+                      <p>Bookings by service</p>
                     </div>
                     <span className="muted-icon">
                       <Scissors size={18} />
@@ -1166,7 +1110,7 @@ export default function App() {
                       ))}
                     {!data.services.length && (
                       <p className="empty-hint">
-                        Add your services to start seeing what’s popular.
+                        Add services to view booking totals.
                       </p>
                     )}
                   </div>
@@ -1174,7 +1118,7 @@ export default function App() {
                     <span className="tiny-flower">
                       <Flower2 size={15} />
                     </span>
-                    <span>A little insight into your signature work.</span>
+                    <span>Based on bookings in the selected period.</span>
                   </div>
                 </div>
               </div>
@@ -1183,12 +1127,11 @@ export default function App() {
                   <div className="card-heading">
                     <div>
                       <h3>
-                        Today at the studio{" "}
+                        Today's appointments{" "}
                         <span className="count-badge">
                           {todayBookings.length}
                         </span>
                       </h3>
-                      <p>A little planning for a lovely day.</p>
                     </div>
                     <button
                       className="text-button"
@@ -1200,28 +1143,19 @@ export default function App() {
                   {appointmentsTable(todayBookings.slice(0, 5))}
                 </section>
                 <aside className="care-card">
-                  <div className="care-heading">
-                    <Flower2 size={24} strokeWidth={1.3} />
-                    <span>THE LITTLE THINGS</span>
-                  </div>
-                  <h3>
-                    A personal touch
-                    <br />
-                    goes a long way.
-                  </h3>
+                  <h3>Customer reminders</h3>
                   <p>
                     {birthdays.length
-                      ? `${birthdays[0].name.split(" ")[0]} has a birthday today. Make their next visit a little special.`
-                      : "Remember their favourite style, their go-to stylist, and how they like to be cared for."}
+                      ? `${birthdays[0].name} has a birthday today.`
+                      : "No customer birthdays today."}
                   </p>
                   <div className="care-avatars">
-                    {activeCustomers.slice(0, 4).map((c, i) => (
+                    {birthdays.slice(0, 4).map((c, i) => (
                       <Avatar key={c.id} name={c.name} index={i} small />
                     ))}
-                    <span>Care looks good on you.</span>
                   </div>
                   <button onClick={() => changePage("Customers")}>
-                    Get to know your customers <ChevronRight size={15} />
+                    View customers <ChevronRight size={15} />
                   </button>
                 </aside>
               </div>
@@ -1372,12 +1306,12 @@ export default function App() {
                     title={
                       query
                         ? "No matching customers"
-                        : "Every client starts with a hello"
+                        : "No customers"
                     }
                     text={
                       query
                         ? "Try another name, phone number, or style."
-                        : "Add your first customer and make their next visit personal."
+                        : "Add a customer to start a record."
                     }
                     action={query ? "Clear search" : "Add customer"}
                     onAction={() =>
@@ -1516,7 +1450,7 @@ export default function App() {
                 <div className="card">
                   <Empty
                     icon={Scissors}
-                    title="Let your craft shine"
+                    title="No services"
                     text="Add your services, prices, and durations."
                     action="Add your first service"
                     onAction={() => setModal({ type: "service" })}
@@ -1649,7 +1583,7 @@ export default function App() {
                   {!data.payments.length && (
                     <Empty
                       icon={Wallet}
-                      title="Ready when you are"
+                      title="No payments"
                       text="Record a deposit or payment against a booking."
                       action="Record payment"
                       onAction={() => setModal({ type: "payment" })}
@@ -1708,10 +1642,6 @@ export default function App() {
           )}
           <footer className="page-footer">
             <span>
-              <span className="footer-flower">✳</span> A little structure. A
-              lot of possibility.
-            </span>
-            <span>
               {data.settings.name} <i />{" "}
               {demo ? "Demo workspace" : "Private workspace"}
             </span>
@@ -1769,7 +1699,6 @@ export default function App() {
       {modal?.type === "customer-detail" && modal.record && (
         <Modal
           title="Customer profile"
-          subtitle="The little details that make every visit feel personal."
           close={() => setModal(null)}
           wide
         >
@@ -1845,12 +1774,12 @@ export default function App() {
       )}
       {help && (
         <Modal
-          title="A little help getting started"
+          title="Getting started"
           close={() => setHelp(false)}
         >
           <div className="modal-body help-content">
             <p>
-              <strong>1. Make it yours</strong>Set your studio name and stylist
+              <strong>1. Studio settings</strong>Set your studio name and stylist
               names in Settings.
             </p>
             <p>
@@ -1858,11 +1787,11 @@ export default function App() {
               a duration before booking.
             </p>
             <p>
-              <strong>3. Get to know your customers</strong>Add a name and phone
+              <strong>3. Customer profiles</strong>Add a name and phone
               number. Hair details and consent are optional.
             </p>
             <p>
-              <strong>4. Book, care, collect</strong>Schedule appointments,
+              <strong>4. Appointments and payments</strong>Schedule appointments,
               update their status, and record deposits and payments.
             </p>
             <p>
@@ -1960,7 +1889,7 @@ function RevenueChart({
       <div className="card-heading">
         <div>
           <h3>Revenue overview</h3>
-          <p>A little perspective on your progress</p>
+          <p>Payments received in the selected period</p>
         </div>
         <span className="chart-key">
           <i />
@@ -2015,7 +1944,7 @@ function RevenueChart({
       <div className="chart-footer">
         <span>
           <span className="chart-dot" />
-          Every appointment is a step forward.
+          Payments received
         </span>
         <span>NGN</span>
       </div>
@@ -2040,8 +1969,8 @@ function CustomerForm({ record, team, busy, close, onSave }: any) {
   };
   return (
     <Modal
-      title={record ? "Edit customer" : "A new face at the studio"}
-      subtitle="Start with the essentials. You can always fill in the little details later."
+      title={record ? "Edit customer" : "Add customer"}
+      subtitle="Name and phone number are required. Other fields are optional."
       close={close}
       wide
     >
@@ -2060,7 +1989,6 @@ function CustomerForm({ record, team, busy, close, onSave }: any) {
         </div>
         <div className="modal-body">
           <div hidden={tab !== 0}>
-            <div className="form-section-label">THE ESSENTIALS</div>
             <div className="form-grid">
               <Text
                 label="Full name *"
@@ -2127,7 +2055,6 @@ function CustomerForm({ record, team, busy, close, onSave }: any) {
             </div>
           </div>
           <div hidden={tab !== 1}>
-            <div className="form-section-label">UNDERSTAND THEIR HAIR</div>
             <div className="form-grid">
               <Select
                 label="Hair type"
@@ -2192,7 +2119,6 @@ function CustomerForm({ record, team, busy, close, onSave }: any) {
             </div>
           </div>
           <div hidden={tab !== 2}>
-            <div className="form-section-label">LET THE CUSTOMER CHOOSE</div>
             <p className="form-note">
               Keep these off unless the customer has explicitly agreed. You can
               update their choice at any time.
@@ -2264,8 +2190,8 @@ function ServiceForm({ record, busy, close, onSave }: any) {
     setV((p: any) => ({ ...p, [key]: val }));
   return (
     <Modal
-      title={record ? "Edit service" : "Add a signature service"}
-      subtitle="Set a price and allow enough time for your best work."
+      title={record ? "Edit service" : "Add service"}
+      subtitle="Enter the service name, price, and duration."
       close={close}
     >
       <form
@@ -2374,9 +2300,9 @@ function BookingForm({ data, record, team, busy, close, onSave }: any) {
   return (
     <Modal
       title={
-        record?.id ? "Edit appointment" : "Make their next visit a good one"
+        record?.id ? "Edit appointment" : "New appointment"
       }
-      subtitle="A time, a style, and someone to bring it to life."
+      subtitle="Select a customer, service, date, and stylist."
       close={close}
       wide
     >
@@ -2754,7 +2680,7 @@ function CustomerDetail({
           </div>
         ) : (
           <p className="form-note">
-            Their story with your studio starts with their first appointment.
+            No appointments recorded for this customer.
           </p>
         )}
       </div>
@@ -2873,7 +2799,6 @@ function SettingsForm({ settings, onSave, busy, demo }: any) {
       <div className="card-heading">
         <div>
           <h3>Studio details</h3>
-          <p>A few essentials for your everyday.</p>
         </div>
         <Settings size={19} />
       </div>
